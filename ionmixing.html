@@ -1,0 +1,41 @@
+
+<script>
+(function () {
+
+    function allCorrect(root, prefix, count) {
+        for (var i = 1; i <= count; i++) {
+            if (!root.querySelector("." + prefix + i)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function manageSections() {
+        document.querySelectorAll(".ion-mixing-question").forEach(function(root) {
+
+            var partA = allCorrect(root, "partA", 6);
+            var partB = allCorrect(root, "partB", 4);
+            var partC = allCorrect(root, "partC", 3);
+
+            root.querySelectorAll(".ion-stage-b").forEach(function(el) {
+                el.style.display = partA ? "block" : "none";
+            });
+
+            root.querySelectorAll(".ion-stage-c").forEach(function(el) {
+                el.style.display = partA && partB ? "table-cell" : "none";
+            });
+
+            root.querySelectorAll(".ion-completed").forEach(function(el) {
+                el.style.display = partA && partB && partC ? "block" : "none";
+            });
+
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", manageSections);
+    manageSections();
+    setInterval(manageSections, 500);
+
+})();
+</script>
