@@ -1,41 +1,39 @@
 
 <script>
-(function () {
-
-    function allCorrect(root, prefix, count) {
-        for (var i = 1; i <= count; i++) {
-            if (!root.querySelector("." + prefix + i)) {
-                return false;
-            }
+function allCorrect(prefix, count) {
+    for (var i = 1; i <= count; i++) {
+        if (document.getElementsByClassName(prefix + i).length === 0) {
+            return false;
         }
-        return true;
     }
+    return true;
+}
 
-    function manageSections() {
-        document.querySelectorAll(".ion-mixing-question").forEach(function(root) {
+function managesections() {
+    var partA = allCorrect("partA", 6);
+    var partB = allCorrect("partB", 4);
+    var partC = allCorrect("partC", 3);
 
-            var partA = allCorrect(root, "partA", 6);
-            var partB = allCorrect(root, "partB", 4);
-            var partC = allCorrect(root, "partC", 3);
-
-            root.querySelectorAll(".ion-stage-b").forEach(function(el) {
-                el.style.display = partA ? "block" : "none";
-            });
-
-            root.querySelectorAll(".ion-stage-c").forEach(function(el) {
-                el.style.display = partA && partB ? "table-cell" : "none";
-            });
-
-            root.querySelectorAll(".ion-completed").forEach(function(el) {
-                el.style.display = partA && partB && partC ? "block" : "none";
-            });
-
+    if (partA) {
+        document.querySelectorAll(".ion-stage-b").forEach(function(el) {
+            el.style.display = "block";
         });
     }
 
-    document.addEventListener("DOMContentLoaded", manageSections);
-    manageSections();
-    setInterval(manageSections, 500);
+    if (partA && partB) {
+        document.querySelectorAll(".ion-stage-c").forEach(function(el) {
+            el.style.display = "table-cell";
+        });
+    }
 
-})();
+    if (partA && partB && partC) {
+        document.querySelectorAll(".ion-completed").forEach(function(el) {
+            el.style.display = "block";
+        });
+    }
+}
+
+document.addEventListener("DOMContentLoaded", managesections);
+managesections();
+setInterval(managesections, 500);
 </script>
