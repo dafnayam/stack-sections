@@ -1,7 +1,7 @@
 
 <script>
 function allCorrect(prefix, count) {
-    for (var i = 1; i <= count; i++) {
+    for (var i = count; i !== 0; i--) {
         if (document.getElementsByClassName(prefix + i).length === 0) {
             return false;
         }
@@ -18,18 +18,18 @@ function managesections() {
         document.querySelectorAll(".ion-stage-b").forEach(function(el) {
             el.style.display = "block";
         });
-    }
 
-    if (partA && partB) {
-        document.querySelectorAll(".ion-stage-c").forEach(function(el) {
-            el.style.display = "table-cell";
-        });
-    }
+        if (partB) {
+            document.querySelectorAll(".ion-stage-c").forEach(function(el) {
+                el.style.display = "table-cell";
+            });
 
-    if (partA && partB && partC) {
-        document.querySelectorAll(".ion-completed").forEach(function(el) {
-            el.style.display = "block";
-        });
+            if (partC) {
+                document.querySelectorAll(".ion-completed").forEach(function(el) {
+                    el.style.display = "block";
+                });
+            }
+        }
     }
 }
 
